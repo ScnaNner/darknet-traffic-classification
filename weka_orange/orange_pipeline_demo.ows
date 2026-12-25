@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="CIC-Darknet2020 Selected-18 Live Demo" description="">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="File (5,000 Fold-0 Flows)" position="(80, 220)" />
+		<node id="1" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="Select Columns (Label_1 Target)" position="(260, 220)" />
+		<node id="2" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="Preprocess (Normalize Inside CV)" position="(460, 100)" />
+		<node id="3" name="Tree" qualified_name="Orange.widgets.model.owtree.OWTreeLearner" project_name="Orange3" version="" title="Tree (C4.5)" position="(660, 70)" />
+		<node id="4" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Random Forest" position="(660, 170)" />
+		<node id="5" name="Gradient Boosting" qualified_name="Orange.widgets.model.owgradientboosting.OWGradientBoosting" project_name="Orange3" version="" title="Gradient Boosting (XGBoost)" position="(660, 270)" />
+		<node id="6" name="kNN" qualified_name="Orange.widgets.model.owknn.OWKNNLearner" project_name="Orange3" version="" title="kNN" position="(660, 370)" />
+		<node id="7" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="Test and Score (10-Fold CV)" position="(900, 220)" />
+		<node id="8" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="Confusion Matrix" position="(1110, 220)" />
+		<node id="9" name="Tree Viewer" qualified_name="Orange.widgets.visualize.owtreeviewer.OWTreeGraph" project_name="Orange3" version="" title="Tree Viewer" position="(900, 70)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="1" sink_node_id="7" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="2" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="3" source_node_id="2" sink_node_id="7" source_channel="Preprocessor" sink_channel="Preprocessor" enabled="true" source_channel_id="preprocessor" sink_channel_id="preprocessor" />
+		<link id="4" source_node_id="3" sink_node_id="7" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="5" source_node_id="4" sink_node_id="7" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="6" source_node_id="5" sink_node_id="7" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="7" source_node_id="6" sink_node_id="7" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="8" source_node_id="7" sink_node_id="8" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+		<link id="9" source_node_id="2" sink_node_id="3" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" source_channel_id="preprocessed_data" sink_channel_id="data" />
+		<link id="10" source_node_id="3" sink_node_id="9" source_channel="Model" sink_channel="Tree" enabled="true" source_channel_id="model" sink_channel_id="tree" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV+gUAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMXC9Vc2Vycy95dW51c2VtcmVnYW1z
+aXovRGVza3RvcC9EYXRhIE1pbmluZy93ZWthX29yYW5nZS9kZW1vX3NhbXBsZV9zdHJhdGlmaWVk
+X3NlbGVjdGVkMTguY3N2lIwGcHJlZml4lE6MB3JlbHBhdGiUTowFdGl0bGWUjACUjAVzaGVldJRo
+DIwLZmlsZV9mb3JtYXSUTnVijBJjb250cm9sQXJlYVZpc2libGWUiIwLcmVjZW50X3VybHOUXZSM
+E3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowLc2hlZXRfbmFtZXOUfZSMBnNvdXJjZZRLAIwDdXJslGgM
+jA1kb21haW5fZWRpdG9ylH2UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwV
+b3Jhbmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwJdmFy
+aWFibGVzlF2UaBd9lGgjXZQoXZQojAhJZGxlIE1heJSMFE9yYW5nZS5kYXRhLnZhcmlhYmxllIwS
+Q29udGludW91c1ZhcmlhYmxllJOUSwBoDIhlXZQojAhJZGxlIE1pbpRoK0sAaAyIZV2UKIwMRmxv
+dyBJQVQgTWlulGgrSwBoDIhlXZQojAhEc3QgUG9ydJRoK0sAaAyIZV2UKIwRRndkIEhlYWRlciBM
+ZW5ndGiUaCtLAGgMiGVdlCiMGlRvdGFsIExlbmd0aCBvZiBGd2QgUGFja2V0lGgrSwBoDIhlXZQo
+jBVGd2QgUGFja2V0IExlbmd0aCBNYXiUaCtLAGgMiGVdlCiMDEZsb3cgQnl0ZXMvc5RoK0sAaAyI
+ZV2UKIwQRndkIFNlZyBTaXplIE1pbpRoK0sAaAyIZV2UKIwNRndkIFBhY2tldHMvc5RoK0sAaAyI
+ZV2UKIwVQndkIFBhY2tldCBMZW5ndGggTWlulGgrSwBoDIhlXZQojBVGd2QgUGFja2V0IExlbmd0
+aCBNaW6UaCtLAGgMiGVdlCiMEVBhY2tldCBMZW5ndGggTWF4lGgrSwBoDIhlXZQojBFQYWNrZXQg
+TGVuZ3RoIE1pbpRoK0sAaAyIZV2UKIwSRldEIEluaXQgV2luIEJ5dGVzlGgrSwBoDIhlXZQojAxG
+bG93IElBVCBNYXiUaCtLAGgMiGVdlCiMDUJ3ZCBQYWNrZXRzL3OUaCtLAGgMiGVdlCiMElBhY2tl
+dCBMZW5ndGggTWVhbpRoK0sAaAyIZV2UKIwHTGFiZWxfMZRoKYwQRGlzY3JldGVWYXJpYWJsZZST
+lEsAjBpOb24tVG9yLCBOb24tVlBOLCBUb3IsIFZQTpSJZV2UKIwHTGFiZWxfMpRoUUsAjFFBdWRp
+by1TdHJlYW1pbmcsIEJyb3dzaW5nLCBDaGF0LCBFbWFpbCwgRmlsZS1UcmFuc2ZlciwgUDJQLCBW
+T0lQLCBWaWRlby1TdHJlYW1pbmeUiWVlc2gZSwJ1jAphdHRyaWJ1dGVzlChoKEsChpRoLUsChpRo
+L0sChpRoMUsChpRoM0sChpRoNUsChpRoN0sChpRoOUsChpRoO0sChpRoPUsChpRoP0sChpRoQUsC
+hpRoQ0sChpRoRUsChpRoR0sChpRoSUsChpRoS0sChpRoTUsChpRoT12UKIwHTm9uLVRvcpSMB05v
+bi1WUE6UjANUb3KUjANWUE6UZYaUaFRdlCiMD0F1ZGlvLVN0cmVhbWluZ5SMCEJyb3dzaW5nlIwE
+Q2hhdJSMBUVtYWlslIwNRmlsZS1UcmFuc2ZlcpSMA1AyUJSMBFZPSVCUjA9WaWRlby1TdHJlYW1p
+bmeUZYaUdJSMBW1ldGFzlCmMCmNsYXNzX3ZhcnOUKYwSbW9kaWZpZWRfdmFyaWFibGVzlF2UdWJh
+dS4=
+</properties>
+		<properties node_id="1" format="pickle">gASVnQMAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNpZ25v
+cmVfbmV3X2ZlYXR1cmVzlImME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowSdXNlX2lucHV0X2ZlYXR1
+cmVzlImMC19fdmVyc2lvbl9flEsBjBBjb250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQu
+c2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojBFkb21haW5fcm9sZV9oaW50
+c5R9lCiMB0xhYmVsXzKUSwGGlIwJYXZhaWxhYmxllEsAhpSMCElkbGUgTWF4lEsChpSMCWF0dHJp
+YnV0ZZRLAIaUjAhJZGxlIE1pbpRLAoaUaBhLAYaUjAxGbG93IElBVCBNaW6USwKGlGgYSwKGlIwI
+RHN0IFBvcnSUSwKGlGgYSwOGlIwRRndkIEhlYWRlciBMZW5ndGiUSwKGlGgYSwSGlIwaVG90YWwg
+TGVuZ3RoIG9mIEZ3ZCBQYWNrZXSUSwKGlGgYSwWGlIwVRndkIFBhY2tldCBMZW5ndGggTWF4lEsC
+hpRoGEsGhpSMDEZsb3cgQnl0ZXMvc5RLAoaUaBhLB4aUjBBGd2QgU2VnIFNpemUgTWlulEsChpRo
+GEsIhpSMDUZ3ZCBQYWNrZXRzL3OUSwKGlGgYSwmGlIwVQndkIFBhY2tldCBMZW5ndGggTWlulEsC
+hpRoGEsKhpSMFUZ3ZCBQYWNrZXQgTGVuZ3RoIE1pbpRLAoaUaBhLC4aUjBFQYWNrZXQgTGVuZ3Ro
+IE1heJRLAoaUaBhLDIaUjBFQYWNrZXQgTGVuZ3RoIE1pbpRLAoaUaBhLDYaUjBJGV0QgSW5pdCBX
+aW4gQnl0ZXOUSwKGlGgYSw6GlIwMRmxvdyBJQVQgTWF4lEsChpRoGEsPhpSMDUJ3ZCBQYWNrZXRz
+L3OUSwKGlGgYSxCGlIwSUGFja2V0IExlbmd0aCBNZWFulEsChpRoGEsRhpSMB0xhYmVsXzGUSwGG
+lIwFY2xhc3OUSwCGlHVK/v///4aUaAZLAXWMCmF0dHJpYnV0ZXOUfZQoaBZLAmgaSwJoHUsCaCBL
+AmgjSwJoJksCaClLAmgsSwJoL0sCaDJLAmg1SwJoOEsCaDtLAmg+SwJoQUsCaERLAmhHSwJoSksC
+aE1LAWgSSwF1jAVtZXRhc5R9lHViYXUu
+</properties>
+		<properties node_id="2" format="literal">{'autocommit': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'storedsettings': {'name': '', 'preprocessors': [('orange.preprocess.scale', {})]}, '__version__': 2}</properties>
+		<properties node_id="5" format="literal">{'auto_apply': True, 'controlAreaVisible': True, 'learner_name': '', 'method_index': 1, 'savedWidgetGeometry': None, 'catgb_editor': {'colsample_bylevel': 1, 'lambda_index': 55, 'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'random_state': True}, 'gb_editor': {'learning_rate': 0.1, 'max_depth': 3, 'min_samples_split': 2, 'n_estimators': 100, 'random_state': True, 'subsample': 1}, 'xgb_editor': {'colsample_bylevel': 1, 'colsample_bynode': 1, 'colsample_bytree': 1, 'lambda_index': 53, 'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'random_state': True, 'subsample': 1}, 'xgbrf_editor': {'colsample_bylevel': 1, 'colsample_bynode': 1, 'colsample_bytree': 1, 'lambda_index': 53, 'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'random_state': True, 'subsample': 1}, '__version__': 1}</properties>
+		<properties node_id="7" format="literal">{'comparison_criterion': 0, 'controlAreaVisible': True, 'cv_stratified': True, 'n_folds': 3, 'n_repeats': 3, 'resampling': 0, 'rope': 0.1, 'sample_size': 9, 'savedWidgetGeometry': None, 'shuffle_stratified': True, 'use_rope': False, 'score_table': {'show_score_hints': {'Model_': True, 'Train_': False, 'Test_': False, 'CA': True, 'PrecisionRecallFSupport': True, 'TargetScore': True, 'Precision': True, 'Recall': True, 'F1': True, 'AUC': True, 'LogLoss': False, 'Specificity': False, 'MatthewsCorrCoefficient': True, 'MSE': True, 'RMSE': True, 'MAE': True, 'MAPE': True, 'SMAPE': True, 'R2': True, 'CVRMSE': False, 'ClusteringScore': True, 'Silhouette': True, 'AdjustedMutualInfoScore': True}}, '__version__': 4, 'context_settings': []}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

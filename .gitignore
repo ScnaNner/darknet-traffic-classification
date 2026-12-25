@@ -1,0 +1,36 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Jupyter & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Datasets & exported data files
+data/
+*.csv
+*.CSV
+*.arff
+*.parquet
+*.zip
+*.tar.gz
+
+# Reports, course documents & personal info
+reports/
+*.docx
+*.pdf
+*.pptx
+PROJECT_PLAN.md
+src/build_final_report.py
+src/build_gdocs_batch.py
+weka_orange/*.command
